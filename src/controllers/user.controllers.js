@@ -2,7 +2,7 @@ const User = require("../models/user.models");
 
 const fetchUsers = async (req, res) => {
   try {
-    const users = await User.find();
+    const users = await User.find().select("username fullName profilePic bio");
 
     users.map((user) => {
       user.profilePic = process.env.BASE_URL + user.profilePic;

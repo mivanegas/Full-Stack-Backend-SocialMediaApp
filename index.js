@@ -5,6 +5,7 @@ dotenv.config();
 
 const userRoutes = require("./src/routes/user.routes");
 const postRoutes = require("./src/routes/post.routes");
+const commentRoutes = require("./src/routes/comment.routes");
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use("/uploads", express.static("uploads"));
 
 app.use("", userRoutes);
 app.use("", postRoutes);
+app.use("", commentRoutes);
 
 app.get("/", (req, res) => {
   res.json({

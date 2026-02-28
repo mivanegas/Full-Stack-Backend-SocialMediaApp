@@ -6,6 +6,7 @@ const {
   createPost,
   updatePost,
   deletePost,
+  togglePostLike,
 } = require("../controllers/post.controllers");
 
 // READ
@@ -19,5 +20,8 @@ router.patch("/posts/:id", updatePost);
 
 // DELETE
 router.delete("/posts/:id", deletePost);
+
+// For Likes
+router.post("/posts/:id/like-toggle", togglePostLike);
 
 module.exports = router;
